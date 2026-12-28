@@ -507,7 +507,7 @@ const{data}=await sb.auth.getSession();session=data.session;
 if(session){$('#login').hidden=true;startDb()}else{$('#login').hidden=false}
 sb.auth.onAuthStateChange((ev,ss)=>{session=ss;if(ev==='SIGNED_IN'&&mode!=='db'){$('#login').hidden=true;startDb()}});}
 async function auth(up){const email=$('#lemail').value.trim(),password=$('#lpass').value;$('#lerr').textContent='';if(!email||password.length<6){$('#lerr').textContent='Sláðu inn netfang og lykilorð (6 stafir eða fleiri).';return}
-const r=up?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
+const r=up?await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await sb.auth.signInWithPassword({email,password});
 if(r.error){const net=!navigator.onLine||/fetch|network|load failed/i.test(r.error.message||'');$('#lerr').textContent=net?'Næ ekki sambandi. Athugaðu netið og reyndu aftur.':up?'Gat ekki búið til aðgang: '+r.error.message:'Rangt netfang eða lykilorð, eða netfangið er ekki staðfest.';return}
 if(up&&!r.data.session){$('#lerr').textContent='Staðfestu netfangið með póstinum sem þú fékkst, komdu svo aftur og skráðu þig inn.';return}}
 $('#lform').addEventListener('submit',e=>{e.preventDefault();if(sb)auth(false)});$('#lup').addEventListener('click',()=>{if(sb)auth(true)});
