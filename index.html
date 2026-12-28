@@ -316,12 +316,15 @@ let nx=ev.find(e=>e.start&&(e.end?e.end>h:e.start>=h)),nd=t;
 if(!nx){for(let i=1;i<15&&!nx;i++){const s=addD(t,i);const l=eventsOn(s);if(l.length){nx=l[0];nd=s}}}
 if(nx){let k='Næst';if(nd===t&&nx.start){const[a,b]=nx.start.split(':').map(Number),[c,d]=h.split(':').map(Number);const m=a*60+b-(c*60+d);k=m<=0?'Núna':m<90?`Næst · eftir ${m} mín.`:'Næst · '+nx.start}else k='Næst · '+relD(nd)+(nx.start?' kl. '+nx.start:'');
 o+=`<button class="next" data-a="ev" data-id="${esc(nx.id)}" data-d="${nd}" style="border:0;text-align:left"><span class="k">${esc(k)}</span><span class="t">${esc(nx.title)}</span><span class="s">${esc(evSub(nx)||timeTxt(nx))}</span></button>`}
-o+=`<div class="card"><div class="h2">Dagskrá</div>${ev.length?ev.map(e=>`<button class="row" data-a="ev" data-id="${esc(e.id)}" data-d="${t}"><span class="bar" style="background:${barC(e)}"></span><span class="tm">${esc(e.start||'—')}</span><span style="flex:1">${esc(e.title)}</span>${e.src?`<span class="mut" style="font-size:13px">${esc(e.src)}</span>`:''}</button>`).join(''):'<div class="empty">Ekkert á dagskrá í dag.</div>'}</div>`;
+{const tm=addD(t,1),mm=x=>+x.slice(0,2)*60+ +x.slice(3,5),nm=mm(h);
+const live=e=>!e.start||(e.end?(e.end<e.start||mm(e.end)>nm):mm(e.start)+60>nm);
+const n24=[...eventsOn(t).filter(live).map(e=>[e,t]),...eventsOn(tm).filter(e=>!e.start||e.start<=h).map(e=>[e,tm])];
+o+=`<div class="card"><div class="h2">Næstu 24 klst.</div>${n24.length?n24.map(([e,d])=>`<button class="row" data-a="ev" data-id="${esc(e.id)}" data-d="${d}"><span class="bar" style="background:${barC(e)}"></span><span class="tm" style="width:84px">${d===t?'':'<span class="mut" style="font-weight:700;font-size:13px;display:block">Á morgun</span>'}${esc(e.start||'Allan d.')}</span><span style="flex:1">${esc(e.title)}${evSub(e)?`<span class="mut" style="display:block;font-size:13px">${esc(evSub(e))}</span>`:''}</span></button>`).join(''):'<div class="empty">Ekkert á dagskrá næsta sólarhringinn.</div>'}</div>`;}
 const ml=S.meals.get(t),open=[...S.shop.values()].filter(x=>!x.done),mt=open.filter(x=>x.sect===SECT[7]).length;
 o+=`<div class="g2"><button class="tile" data-a="meal" data-d="${t}" style="background:var(--meal);color:var(--ink)"><span class="k" style="color:var(--meal-i)">Kvöldmatur</span><span class="t">${esc(ml&&ml.title||'Ekkert valið')}</span><span class="s" style="color:var(--meal-i)">${ml&&ml.title?(ml.shopped?'Hráefnin eru á listanum':((ml.ing||[]).length?'Hráefni ekki á lista':'')):'Ýttu til að velja'}</span></button>
 <a class="tile" href="#innkaup" style="background:var(--shop);color:var(--ink);text-decoration:none"><span class="k" style="color:var(--shop-i)">Innkaup</span><span class="t">${open.length} ${open.length===1?'vara':'vörur'}</span><span class="s" style="color:var(--shop-i)">${mt?mt+' fyrir '+esc(CHILDO):open.length?'á listanum':'Listinn er tómur'}</span></a></div>`;
-const due=[...S.tasks].filter(([id,x])=>!x.done&&x.due&&x.due<=t).sort((a,b)=>a[1].due.localeCompare(b[1].due));
-o+=`<div class="card"><div class="h2">Verkefni dagsins</div>${due.length?due.map(([id,x])=>taskRow(id,x)).join(''):'<div class="empty">Engin verkefni á gjalddaga í dag.</div>'}</div>`;
+const due=[...S.tasks].filter(([id,x])=>!x.done&&x.due&&x.due<=addD(t,1)).sort((a,b)=>a[1].due.localeCompare(b[1].due));
+o+=`<div class="card"><div class="h2">Verkefni í dag og á morgun</div>${due.length?due.map(([id,x])=>taskRow(id,x)).join(''):'<div class="empty">Engin verkefni á gjalddaga í dag eða á morgun.</div>'}</div>`;
 $('#idag').innerHTML=o}
 
 /* ---------- Dagatal ---------- */
