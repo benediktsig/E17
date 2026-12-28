@@ -82,7 +82,7 @@ section[hidden]{display:none}
 .dots{display:flex;gap:3px;height:6px}.dots i{width:6px;height:6px;border-radius:50%}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:0;border-radius:999px;padding:0 14px;min-height:38px;font-weight:700;background:var(--card);display:inline-flex;align-items:center;gap:6px}
-.chip.on{background:var(--navy);color:#fff}
+.chip.on{background:var(--ink);color:var(--bg)}
 .ev{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;border:0;width:100%;text-align:left}
 .ev .s{font-size:13px;color:var(--mut)}
 .dh{font-size:15px;font-weight:800;margin:6px 0 -4px}
@@ -174,7 +174,8 @@ nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2
 .fl textarea{min-height:96px;resize:vertical;font-weight:600}
 .opts{display:flex;gap:8px;flex-wrap:wrap}
 .opt{border:0;border-radius:999px;padding:0 14px;min-height:40px;font-weight:700;background:var(--chip);color:var(--ink);display:inline-flex;align-items:center;gap:6px;font-size:15px}
-.opt.on{background:var(--navy);color:#fff}
+.opt.on{background:var(--ink);color:var(--bg);box-shadow:0 0 0 2px var(--acc)}
+.opt.on::before{content:"✓";font-weight:800;color:var(--acc)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .btns{display:flex;flex-direction:column;gap:8px}
 .sec2{border:0;border-radius:14px;min-height:48px;font-weight:800;background:var(--card);color:var(--ink);padding:0 16px}
