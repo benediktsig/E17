@@ -217,6 +217,45 @@ html.night #login h1{color:#fff}
 </form></div>
 <div id="toast" hidden><span id="tmsg"></span><button id="tundo">Afturkalla</button></div>
 
+<style id="spacing">
+/* Bil: aðeins 8, 16, 24, 32. 8 innan hóps, 24 milli hópa, 16 innan spjalda á alla kanta, snertifletir 48 */
+.top{padding-top:calc(env(safe-area-inset-top,0px) + 56px);padding-bottom:8px;gap:16px}
+.top .d{margin-bottom:8px}
+.status{padding-top:8px}
+.v{gap:24px;padding-top:16px}
+#tasks,#shop{gap:24px!important}
+.card,.tile,.next,.ev,.day,.fl,.grp{padding:16px}
+.next,.tile{gap:8px}
+.h2{margin:0 0 8px}
+.row{padding:8px 0;min-height:48px;gap:16px}
+.g2{gap:16px}
+.ev,.day{gap:16px;min-height:64px}
+.dh{margin:0 0 -16px}
+.grp .gh{min-height:48px;margin:-8px 0 0}
+.grp .gh+.trow,.grp .gh+.it{margin-top:0}
+.trow{padding:8px 0;gap:16px}
+.tb{min-height:48px;padding:0}
+.it{min-height:48px;gap:16px}
+.sec h3{margin:0 0 8px}
+.ck{width:32px;height:32px}
+.chip,.opt,.sug,.lnk,.seg button,.sec2,.dang,.big{min-height:48px}
+.chip,.opt,.sug{padding:0 16px}
+.sm{min-width:48px;min-height:48px}
+.ib{width:48px;height:48px}
+.fav{padding-left:16px}.fav button{min-height:48px;padding:0 8px}.fav .x{padding:0 16px 0 8px}
+.chips,.opts,.addf{gap:8px}
+.addf input{min-height:48px;padding:0 16px}
+.addf button{width:48px;height:48px}
+.wk{gap:8px}.dy{min-height:64px;padding:8px 0}
+.sh{gap:16px;padding:8px 16px calc(24px + env(safe-area-inset-bottom))}
+.fl{gap:8px}
+.fab{width:56px;height:56px;bottom:calc(96px + env(safe-area-inset-bottom))}
+#toast{padding:0 8px 0 16px}#toast button{min-height:48px;padding:0 16px}
+nav.tabs{padding:8px 8px calc(8px + env(safe-area-inset-bottom))}nav.tabs a{min-height:48px}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.gh .n{white-space:nowrap;padding-left:8px}
+.gh>button:first-child{min-width:0}
+</style>
 <script src="supabase.js"></script>
 <script>
 {
