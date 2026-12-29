@@ -341,9 +341,9 @@ $('#tundo').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('#toa
 /* helpers for markup */
 const dot=p=>`<span class="dot" style="background:${PC[p]||'#888'}"></span>`;
 const av=w=>{if(!w)return'';if(w==='Bæði'){const[a,b]=ADULTS;return`<span style="display:flex;flex:none" aria-label="Bæði"><span class="av" style="background:${PC[a]||'#888'}">${esc((a||'?')[0])}</span><span class="av" style="background:${PC[b]||'#888'};margin-left:-8px;box-shadow:0 0 0 2px var(--card)">${esc((b||'?')[0])}</span></span>`}return`<span class="av" style="background:${PC[w]||'#888'}" aria-label="${esc(w)}">${esc(w[0])}</span>`};
-const barC=e=>{const w=e.who||[];return PC[w.includes(CHILD)?CHILD:w[0]]||'#888'};
+const barC=e=>{if(e.holiday)return 'var(--acc)';const w=e.who||[];return PC[w.includes(CHILD)?CHILD:w[0]]||'#888'};
 const timeTxt=e=>e.start?(e.start+(e.end?'–'+e.end:'')):'Allan daginn';
-function evSub(e){const b=[];const w=e.who||[];if(w.length)b.push(w.length===3?'Öll':w.join(', '));if(w.includes(CHILD)&&e.takes)b.push(e.takes==='Bæði'?'bæði fara':e.takes+' fer með');if(e.repeat&&e.repeat!=='none')b.push('↻ '+REPS[e.repeat]);if(e.src)b.push('úr '+e.src);return b.join(' · ')}
+function evSub(e){const b=[];const w=e.who||[];if(w.length)b.push(w.length===3?'Öll':w.join(', '));if(w.includes(CHILD)&&e.takes)b.push(e.takes==='Bæði'?'bæði fara':e.takes+' fer með');if(e.repeat&&e.repeat!=='none')b.push('↻ '+REPS[e.repeat]);if(e.src)b.push('úr '+e.src);if(e.holiday)b.unshift('Frídagur'+(e.note?' · '+e.note.toLowerCase():''));return b.join(' · ')}
 const passF=e=>calFilter==='all'||(e.who||[]).includes(calFilter)||e.takes===calFilter||(e.takes==='Bæði'&&calFilter!==CHILD);
 function eventsOn(s,f){const r=[];S.events.forEach((e,id)=>{if(occurs(e,s)&&(!f||passF(e)))r.push(Object.assign({id},e))});return r.sort((a,b)=>(a.start||'').localeCompare(b.start||''))}
 function evRow(e,s){return`<button class="ev" data-a="ev" data-id="${esc(e.id)}" data-d="${s}"><span class="bar" style="background:${barC(e)}"></span><span class="tm">${esc(e.start||'—')}</span><span style="flex:1"><span style="display:block;font-weight:700">${esc(e.title)}</span><span class="s">${esc(evSub(e))}</span></span></button>`}
