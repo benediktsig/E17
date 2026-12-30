@@ -254,6 +254,9 @@ html.night #login h1{color:#fff}
 nav.tabs{padding:8px 8px calc(8px + env(safe-area-inset-bottom))}nav.tabs a{min-height:48px}
 main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 #often:empty{display:none}
+.sw{position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.swbg{position:absolute;inset:0;background:var(--acc);color:#fff;display:flex;justify-content:flex-end;align-items:center;padding-right:16px;font-weight:800}
+.sw>.trow{position:relative;background:var(--card);border-top:0;touch-action:pan-y;transition:transform 260ms var(--ease)}
 .gh .n{white-space:nowrap;padding-left:8px}
 .gh>button:first-child{min-width:0}
 </style>
@@ -393,7 +396,7 @@ $('#mat').innerHTML=o}
 
 /* ---------- Verkefni ---------- */
 function taskMeta(x){const b=[];const t=tod();if(x.done)b.push(x.doneBy?x.doneBy+' kláraði':'Lokið');else if(x.due){b.push(x.due<t?`<span class="late">Seint · ${esc(shortD(x.due))}</span>`:esc(relD(x.due)))}if(x.repeat&&x.repeat!=='none')b.push('↻ '+REPS[x.repeat]);return b.join(' · ')}
-function taskRow(id,x){return`<div class="trow"><button class="ck" data-a="tick" data-id="${esc(id)}" aria-pressed="${!!x.done}" aria-label="Klára ${esc(x.title)}"></button><button class="tb ${x.done?'dn':''}" data-a="task" data-id="${esc(id)}"><span class="tt" style="display:block;font-weight:700">${esc(x.title)}</span><span class="m">${taskMeta(x)}</span></button>${av(x.who)}</div>`}
+function taskRow(id,x){return`<div class="sw"><div class="swbg" aria-hidden="true">Eyða</div><div class="trow" data-id="${esc(id)}"><button class="ck" data-a="tick" data-id="${esc(id)}" aria-pressed="${!!x.done}" aria-label="Klára ${esc(x.title)}"></button><button class="tb ${x.done?'dn':''}" data-a="task" data-id="${esc(id)}"><span class="tt" style="display:block;font-weight:700">${esc(x.title)}</span><span class="m">${taskMeta(x)}</span></button>${av(x.who)}</div></div>`}
 const passT=x=>taskFilter==='all'||x.who===taskFilter||x.who==='Bæði';
 function rTasks(){let o=`<div class="chips" style="align-items:center">${['all',...ADULTS].map(p=>`<button class="chip ${taskFilter===p?'on':''}" data-a="tf" data-v="${esc(p)}">${p==='all'?'Öll':dot(p)+esc(p)}</button>`).join('')}<button class="lnk" style="margin-left:auto" data-a="newgrp">+ Flokkur</button></div>`;
 const gs=[...S.groups].sort((a,b)=>(a[1].order||0)-(b[1].order||0)||a[1].name.localeCompare(b[1].name,'is'));const all=[...S.tasks].filter(([i,x])=>passT(x));
@@ -557,6 +560,17 @@ case'basket':showBasket=!showBasket;render();break;
 case'clrshop':{const rm=[...S.shop].filter(([i,x])=>x.done);rm.forEach(([i])=>del('shop',i));toast('Karfan hreinsuð',()=>rm.forEach(([i,x])=>put('shop',i,x)));break}
 case'oft':{const o=S.often.get(id);if(o)addShop([o.name]);break}
 }});
+/* Draga til vinstri til að eyða verkefni */
+let sw=null,swiped=0;
+document.addEventListener('pointerdown',e=>{const r=e.target.closest('.sw>.trow');if(!r||(e.pointerType==='mouse'&&e.button!==0))return;sw={r,x:e.clientX,y:e.clientY,dx:0,on:false,pid:e.pointerId}},{passive:true});
+document.addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.pid)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+if(!sw.on){if(dx<-10&&Math.abs(dx)>Math.abs(dy)*1.5){sw.on=true;sw.r.style.transition='none';try{sw.r.setPointerCapture(e.pointerId)}catch(_){}}else if(Math.abs(dy)>10||dx>10){sw=null;return}}
+if(sw.on){sw.dx=Math.min(0,dx);sw.r.style.transform=`translateX(${sw.dx}px)`}},{passive:true});
+function swEnd(){if(!sw)return;const s2=sw;sw=null;if(!s2.on)return;swiped=Date.now();const w=s2.r.offsetWidth;s2.r.style.transition='';
+if(s2.dx<-Math.min(120,w*.35)){s2.r.style.transform=`translateX(-${w}px)`;const id=s2.r.dataset.id;setTimeout(()=>{const old=get('tasks',id);if(!old)return;del('tasks',id);toast('Verkefni eytt',()=>put('tasks',id,old))},200)}
+else s2.r.style.transform=''}
+document.addEventListener('pointerup',swEnd);document.addEventListener('pointercancel',swEnd);
+document.addEventListener('click',e=>{if(Date.now()-swiped<400&&e.target.closest('.sw')){e.stopPropagation();e.preventDefault()}},true);
 $('#addEv').addEventListener('click',()=>eventSheet(null));
 $('#gear').addEventListener('click',settingsSheet);
 $('#taddf').addEventListener('submit',e=>{e.preventDefault();const t=$('#tadd').value.trim();if(!t)return;put('tasks',uid(),{title:t,group:'',who:me||'',due:'',repeat:'none',done:false,by:me||''});$('#tadd').value='';toast('Verkefni bætt við Almennt')});
